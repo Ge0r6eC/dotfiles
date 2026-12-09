@@ -1,0 +1,6 @@
+[settings]
+experimental = true
+python.uv_venv_auto = true
+
+[tools]
+python = "3.13.2"

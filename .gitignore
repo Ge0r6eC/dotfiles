@@ -1,0 +1,12 @@
+# macOS metadata
+.DS_Store
+
+# Local overrides containing machine-specific config or secrets
+*.local
+.zshrc.local
+.zshenv.local
+.gitconfig.local
+
+# Backups
+*.bak
+.dotfiles_backup/

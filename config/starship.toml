@@ -1,0 +1,61 @@
+# Get editor completions based on the config schema
+"$schema" = 'https://starship.rs/config-schema.json'
+
+[cmd_duration]
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[❱](purple)"
+error_symbol = "[❱](red)"
+vimcmd_symbol = "[❰](green)"
+
+[directory]
+style = "blue"
+read_only = " 🔒"
+
+[git_branch]
+format = "[$branch]($style)"
+style = "gray"
+
+[git_status]
+conflicted = '🏳'
+ahead = '🏎💨 ${count}'
+behind = '↓${count}'
+diverged = '😵 ↑${ahead_count}↓${behind_count}'
+up_to_date = '✓'
+untracked = '🤷'
+stashed = '📦'
+modified = '📝'
+staged = '[++\($count\)](green)'
+renamed = '👅'
+deleted = '🗑'
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "bright-black"
+
+[aws]
+symbol = "☁️ "
+
+[azure]
+disabled = false
+format = 'on [$symbol($subscription)]($style) '
+symbol = '󰠅 '
+style = 'blue bold'
+
+[docker_context]
+format = 'via [🐋 $context](blue bold)'
+
+[nodejs]
+format = 'via [🤖 $version](bold green) '
+
+[package]
+format = 'via [📦 $version](208 bold) '
+
+[python]
+symbol = "🐍 "
+format = "${symbol} [$virtualenv]($style) ${version} "
+style = "mauve"
+
+[rust]
+symbol = "🦀 "

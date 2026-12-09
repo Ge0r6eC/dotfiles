@@ -1,0 +1,18 @@
+[user]
+	name = George Cunliffe
+	email = george.cunliffe@hippodigital.co.uk
+[core]
+	editor = "'/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl' -n -w"
+[push]
+	autoSetupRemote = true
+[init]
+	defaultBranch = main
+[credential]
+	helper = 
+	helper = /usr/local/share/gcm-core/git-credential-manager
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+[includeIf "gitdir:~/Documents/Repos/telegraph/"]
+    path = ~/.gitconfig-tmg
+[include]
+    path = ~/.gitconfig.local
