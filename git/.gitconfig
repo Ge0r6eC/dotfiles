@@ -1,6 +1,6 @@
 [user]
 	name = George Cunliffe
-	email = george.cunliffe@hippodigital.co.uk
+	email = george.e.c.06@gmail.com
 [core]
 	editor = "'/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl' -n -w"
 [push]
@@ -12,7 +12,11 @@
 	helper = /usr/local/share/gcm-core/git-credential-manager
 [credential "https://dev.azure.com"]
 	useHttpPath = true
-[includeIf "gitdir:~/Documents/Repos/telegraph/"]
-    path = ~/.gitconfig-tmg
+[includeIf "gitdir:~/Documents/Repos/hippo-digital/"]
+	path = ~/.gitconfig-work
+[includeIf "gitdir:~/Documents/Repos/dbt_for_hippos/"]
+	path = ~/.gitconfig-work
+[includeIf "gitdir:~/Documents/Repos/hippo-way/"]
+	path = ~/.gitconfig-work
 [include]
-    path = ~/.gitconfig.local
+	path = ~/.gitconfig.local

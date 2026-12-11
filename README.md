@@ -11,7 +11,7 @@ To prevent runtime conflicts and broken environments, maintain strict boundaries
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Homebrew (macOS System & Core Binaries)                   │
-│    • GUI Applications: Slack, Docker, iTerm2, Zed           │
+│    • GUI Applications: Rancher, iTerm2                      │
 │    • Compiled CLI tools: git, gh, jq, fzf, starship, ripgrep│
 │    • System managers: mise, uv                              │
 └──────────────────────┬──────────────────────────────────────┘
@@ -134,7 +134,8 @@ dotfiles/
 ├── install.sh                # Automated setup script
 ├── .gitignore                # Excludes local files and backups
 ├── git/
-│   └── .gitconfig            # Base Git configuration
+│   ├── .gitconfig            # Base Git configuration
+│   └── .gitconfig-work       # Work Git configuration override
 ├── zsh/
 │   ├── .zprofile             # Homebrew shellenv
 │   ├── .zshenv               # Compiler flags, sops functions, PATH
@@ -177,12 +178,12 @@ xcode-select --install
 
 ### Step 3: Clone Repository
 ```zsh
-git clone https://github.com/Ge0r6eC/Ge0r6eC.git ~/Documents/Repos/Ge0r6eC
+git clone git@github.com:Ge0r6eC/dotfiles.git ~/Documents/Repos/dotfiles
 ```
 
 ### Step 4: Run Bootstrap Script
 ```zsh
-cd ~/Documents/Repos/Ge0r6eC/dotfiles
+cd ~/Documents/Repos/dotfiles
 
 # Option A: Link configuration files and install all Homebrew packages
 ./install.sh --all

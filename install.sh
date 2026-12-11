@@ -72,13 +72,31 @@ init_local_override() {
   fi
 }
 
+# Install Oh-My-Zsh framework if not present
+install_oh_my_zsh() {
+  if [ ! -d "$HOME/.oh-my-zsh" ]; then
+    log_info "Installing Oh-My-Zsh..."
+    if command -v curl >/dev/null 2>&1; then
+      KEEP_ZSHRC=yes RUNZSH=no CHSH=no sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+      log_success "Oh-My-Zsh installed."
+    else
+      log_warn "curl is not installed. Cannot install Oh-My-Zsh."
+    fi
+  else
+    log_success "Oh-My-Zsh is already installed."
+  fi
+}
+
 install_links() {
+  install_oh_my_zsh
+
   log_info "Starting link process..."
 
   link_file "$DOTFILES_DIR/zsh/.zprofile" "$HOME/.zprofile"
   link_file "$DOTFILES_DIR/zsh/.zshenv" "$HOME/.zshenv"
   link_file "$DOTFILES_DIR/zsh/.zshrc" "$HOME/.zshrc"
   link_file "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
+  link_file "$DOTFILES_DIR/git/.gitconfig-work" "$HOME/.gitconfig-work"
   link_file "$DOTFILES_DIR/config/starship.toml" "$HOME/.config/starship.toml"
   link_file "$DOTFILES_DIR/config/mise/config.toml" "$HOME/.config/mise/config.toml"
   link_file "$DOTFILES_DIR/hammerspoon/init.lua" "$HOME/.hammerspoon/init.lua"
@@ -89,9 +107,19 @@ install_links() {
   init_local_override "$HOME/.gitconfig.local" "# Local git overrides (e.g., signing keys, alternative emails)"
 
   log_success "All configuration files linked successfully."
+  log_info "Run 'exec zsh -l' to activate the shell environment."
 }
 
 install_brew() {
+  # Activate Homebrew in current session if binary is present
+  if ! command -v brew >/dev/null 2>&1; then
+    if [ -x "/opt/homebrew/bin/brew" ]; then
+      eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -x "/usr/local/bin/brew" ]; then
+      eval "$(/usr/local/bin/brew shellenv)"
+    fi
+  fi
+
   if ! command -v brew >/dev/null 2>&1; then
     log_warn "Homebrew is not installed. Install Homebrew first."
     return 1
